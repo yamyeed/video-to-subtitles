@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.whisper-venv/
+venv/
+
+# ffmpeg 断链自愈产生的本地软链目录
+.ffmpeg-libshim/
+
+# 媒体与转写产物（不入库）
+*.mp4
+*.flac
+*.wav
+*.m4a
+*.srt
+*.vtt
+*.json
+*_字幕稿.md
+*_复习稿.md
+*_逐字稿*.md
+*_段落稿*.md
+*_校对清单*.md
+*_语种分布.md
+
+# 系统
+.DS_Store
