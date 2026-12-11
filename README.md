@@ -72,7 +72,7 @@ whisper 的语种检测是"整段音频取一次"。中英交替的录像里，�
 ```bash
 # 依赖（macOS + Apple Silicon）
 brew install ffmpeg aria2
-python3 -m venv .whisper-venv && .whisper-venv/bin/pip install mlx-whisper opencc-python-reimplemented
+python3 -m venv .whisper-venv && .whisper-venv/bin/pip install -r requirements.txt
 
 # 一条龙：视频直链 → 复习稿
 bash scripts/transcribe.sh "https://example.com/video.mp4" myvideo

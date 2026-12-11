@@ -11,6 +11,7 @@
 #  - 转写结果手动写 srt/txt/vtt（兼容 mlx_whisper 多版本 API，避开 srt 参数报错）
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORK="${WORK:-$(pwd)}"
 URL="$1"
 NAME="${2:-video}"
@@ -31,8 +32,8 @@ brew install aria2 2>/dev/null || true
 echo "==> [2/5] 多线程下载 MP4 → $NAME.mp4"
 aria2c -x 16 -s 16 -d "$WORK" -o "$NAME.mp4" "$URL"
 
-echo "==> [3/5] 本地抽取音频 16k 单声道 flac → $NAME_audio.flac"
-ffmpeg -y -i "$NAME.mp4" -vn -ac 1 -ar 16000 -c:a flac "$NAME_audio.flac"
+echo "==> [3/5] 本地抽取音频 16k 单声道 flac → ${NAME}_audio.flac"
+ffmpeg -y -i "$NAME.mp4" -vn -ac 1 -ar 16000 -c:a flac "${NAME}_audio.flac"
 
 echo "==> [4/5] 建 venv + 装 mlx-whisper / opencc (HF 镜像，绕开 PEP668)"
 [ -d "$VENV" ] || python3 -m venv "$VENV"
@@ -71,6 +72,6 @@ with open(os.path.join(work, name+"_audio.txt"),"w",encoding="utf-8") as f:
 print("✅ 转写完成")
 PY
 
-"$VENV/bin/python" "$(cd "$(dirname "$0")" && pwd)/process_transcript.py" "$NAME_audio.srt"
+"$VENV/bin/python" "$SCRIPT_DIR/process_transcript.py" "${NAME}_audio.srt"
 
-echo "==> 全部完成。产物：$NAME.mp4 / $NAME_audio.flac / $NAME_audio.srt/.txt/.vtt / $NAME_复习稿.md"
+echo "==> 全部完成。产物：$NAME.mp4 / ${NAME}_audio.flac / ${NAME}_audio.srt/.txt/.vtt / ${NAME}_复习稿.md"
