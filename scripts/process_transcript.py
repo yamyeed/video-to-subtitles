@@ -64,26 +64,31 @@ def group(segs):
     if cur: paras.append((cur_start, " ".join(c["t"] for c in cur)))
     return paras
 
-segs = parse_srt(SRC)
-paras = group(segs)
+def main():
+    segs = parse_srt(SRC)
+    paras = group(segs)
 
-with open(OUT_MD, "w", encoding="utf-8") as f:
-    f.write("# 字幕复习稿\n\n")
-    f.write(f"- 时长约 {hms(segs[-1]['end']) if segs else '?'} ｜ 原始片段：{len(segs)} ｜ 合并段落：{len(paras)}\n")
-    f.write(f"- 语言：{'繁体已转简体' if SIMP else '保留原文（未装 opencc）'}，已轻量去口水词/识别噪声\n")
-    f.write("- 同音字识别噪声需人工校对（建议对照原片核对专名与易混词）\n\n---\n\n")
-    for start, text in paras:
-        f.write(f"**[{hms(start)}]** {text}\n\n")
+    with open(OUT_MD, "w", encoding="utf-8") as f:
+        f.write("# 字幕复习稿\n\n")
+        f.write(f"- 时长约 {hms(segs[-1]['end']) if segs else '?'} ｜ 原始片段：{len(segs)} ｜ 合并段落：{len(paras)}\n")
+        f.write(f"- 语言：{'繁体已转简体' if SIMP else '保留原文（未装 opencc）'}，已轻量去口水词/识别噪声\n")
+        f.write("- 同音字识别噪声需人工校对（建议对照原片核对专名与易混词）\n\n---\n\n")
+        for start, text in paras:
+            f.write(f"**[{hms(start)}]** {text}\n\n")
 
-if SIMP:
-    with open(OUT_SRT, "w", encoding="utf-8") as f:
-        i = 1
-        for s in segs:
-            ct = clean_text(s["text"])
-            if is_pure_filler(ct): continue
-            ct = to_simp(ct)
-            ts = f"{hms(s['start'])},{int((s['start']%1)*1000):03d} --> {hms(s['end'])},{int((s['end']%1)*1000):03d}"
-            f.write(f"{i}\n{ts}\n{ct}\n\n"); i += 1
+    if SIMP:
+        with open(OUT_SRT, "w", encoding="utf-8") as f:
+            i = 1
+            for s in segs:
+                ct = clean_text(s["text"])
+                if is_pure_filler(ct): continue
+                ct = to_simp(ct)
+                ts = f"{hms(s['start'])},{int((s['start']%1)*1000):03d} --> {hms(s['end'])},{int((s['end']%1)*1000):03d}"
+                f.write(f"{i}\n{ts}\n{ct}\n\n"); i += 1
 
-print(f"段落数: {len(paras)} | 原始片段: {len(segs)} | 简体: {SIMP}")
-print(f"复习稿: {OUT_MD}")
+    print(f"段落数: {len(paras)} | 原始片段: {len(segs)} | 简体: {SIMP}")
+    print(f"复习稿: {OUT_MD}")
+
+
+if __name__ == "__main__":
+    main()

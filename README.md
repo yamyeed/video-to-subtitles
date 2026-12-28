@@ -1,5 +1,8 @@
 # video-to-subtitles
 
+[![CI](https://github.com/yamyeed/video-to-subtitles/actions/workflows/ci.yml/badge.svg)](https://github.com/yamyeed/video-to-subtitles/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 把视频/音频转成**可交付级**的字幕（SRT/VTT）与可读稿（逐字稿 / 段落稿 / 复习稿）——面向中文播客、课程录像、会议录屏等长内容，全流程本机完成（Apple Silicon），不上传任何数据。
 
 核心不是"调一次 Whisper"，而是解决真实素材里 ASR 的三类硬问题：
@@ -91,6 +94,15 @@ python3 scripts/postprocess.py --indir . --slug final
 - 面向**长内容中文（含英文插段）**语音；纯英文素材用标准 whisper 管线即可
 - 平台自带字幕轨（B 站 ai-zh、YouTube）质量高于 ASR 时优先抽字幕轨，`bili_process.py` 负责其专名错认后处理
 - 无外部词典时，低频词与一次性专名的误切无法被守卫覆盖（校对清单会如实标注），需人工核对
+
+## 测试 / Tests
+
+后处理与字幕整理逻辑（分区、折叠重复、专名纠错、标点守卫、单字符合并、口水词过滤、SRT 折行与分条）提供无 Whisper / ffmpeg 依赖的纯 Python 单元测试，并由 GitHub Actions 自动验证：
+
+```bash
+pip install pytest opencc-python-reimplemented
+pytest tests/ -v
+```
 
 ## License
 
